@@ -1,0 +1,25 @@
+name: Publish verified ARM64 previews
+on:
+  push:
+    branches: [release/android-1.1.1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sha256sum -c SHA256SUMS
+      - name: Publish direct-install previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          publish() {
+            cp "ankquant-android-$1-arm64.apk" ankquant-android-arm64-v8a.apk
+            gh release create "android-v$1+$2" ankquant-android-arm64-v8a.apk --target main --latest="$3" --title "AnkQuant Android $1 (build $2)" --notes "ARM64 Android preview signed with Android Debug certificate. For internal testing only. Confirm installation in Android when prompted."
+          }
+          publish 1.1.0 2 false
+          publish 1.1.1 3 true
