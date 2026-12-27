@@ -1,0 +1,18 @@
+name: Publish Android 1.4.2
+on:
+  push:
+    branches: [release/android-1.4.2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create 'android-v1.4.2+10' ankquant-android-arm64-v8a.apk --target main --prerelease --title 'AnkQuant Android 1.4.2 (build 10)' --notes 'Corrects stale Flutter code packaged in 1.4.1. Choose Dark theme for Nebula. ARM64 preview with the existing Android debug certificate. Production API availability remains unverified.'
