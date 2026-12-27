@@ -1,7 +1,7 @@
-name: Publish Android 1.3.2
+name: Publish Android 1.4.0
 on:
   push:
-    branches: [release/android-1.3.2]
+    branches: [release/android-1.4.0]
 permissions:
   contents: write
 jobs:
@@ -15,4 +15,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c SHA256SUMS
-          gh release create 'android-v1.3.2+7' ankquant-android-arm64-v8a.apk --target main --latest --title 'AnkQuant Android 1.3.2 (build 7)' --notes 'Direct-install ARM64 preview. Tap Download to allow updates over Wi-Fi or mobile data. Older app versions require a one-time manual APK download for cellular-only upgrades.'
+          gh release create 'android-v1.4.0+8' ankquant-android-arm64-v8a.apk --target main --prerelease --title 'AnkQuant Android 1.4.0 (build 8)' --notes 'ARM64 preview of the Drafting Room redesign. Production API rollout is unverified. Trade reviews, challenges and alerts may be unavailable.'
